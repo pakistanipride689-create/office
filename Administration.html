@@ -40,10 +40,6 @@
         .nav-btn-subtitle { font-size:0.8rem; color:var(--text-secondary); letter-spacing:0.5px; }
         .back-btn { display:inline-flex; align-items:center; gap:0.4rem; color:var(--text-secondary); text-decoration:none; font-size:0.82rem; font-weight:600; letter-spacing:1px; margin-bottom:1rem; cursor:pointer; background:none; border:none; font-family:'Rajdhani',sans-serif; transition:color .3s; }
         .back-btn:hover { color:var(--accent-red); }
-        .pending-badge { position:absolute; top:0.6rem; right:0.8rem; background:var(--bright-red); color:white; font-size:0.7rem; font-weight:700; font-family:'Orbitron',sans-serif; padding:0.15rem 0.5rem; border-radius:20px; display:none; }
-        .pending-badge.visible { display:inline-block; }
-        .approval-btn { border-color:rgba(251,191,36,0.3); }
-        .approval-btn:hover { border-color:#FCD34D; background:rgba(251,191,36,0.1); }
         footer { padding:1rem; text-align:center; color:var(--text-secondary); font-size:0.75rem; background:rgba(26,10,10,0.4); }
     </style>
 </head>
@@ -111,25 +107,6 @@
 
     // New Complaint — all roles
     addBtn('new_complaint.html', 'NEW COMPLAINT', 'Submit a New Complaint');
-
-    // Signup Approvals — Manager only
-    if (role === 'Manager') {
-        const a = document.createElement('a');
-        a.href = 'signup-approvals.html';
-        a.className = 'nav-btn approval-btn';
-        a.innerHTML = `<div class="nav-btn-title">SIGNUP REQUEST APPROVALS</div><div class="nav-btn-subtitle">Manage Pending Registrations</div><span class="pending-badge" id="pendingBadge">0</span>`;
-        container.appendChild(a);
-        // badge count
-        let count = 0;
-        for (let i = 0; i < localStorage.length; i++) {
-            const key = localStorage.key(i);
-            if (key && key.startsWith('signup_request_')) {
-                try { const r = JSON.parse(localStorage.getItem(key)); if (r && r.status === 'pending') count++; } catch(e) {}
-            }
-        }
-        const badge = document.getElementById('pendingBadge');
-        if (badge && count > 0) { badge.textContent = count; badge.classList.add('visible'); }
-    }
 
     window.logout = function() {
         sessionStorage.removeItem('currentUser');
