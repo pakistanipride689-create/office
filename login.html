@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#7F1D1D">
+    <title>Login - STPL</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192x192.png">
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;500;600;700&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+    <style>
+        :root { --dark-red:#450A0A; --blood-red:#7F1D1D; --bright-red:#DC2626; --accent-red:#EF4444; --text-primary:#F5F5F5; --text-secondary:#A3A3A3; }
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body { font-family:'Rajdhani',sans-serif; background:var(--dark-red); color:var(--text-primary); min-height:100vh; overflow-x:hidden; }
+        .tyre-background { position:fixed; top:0; left:0; width:100%; height:100%; z-index:0; background:linear-gradient(135deg,#1A0A0A 0%,#450A0A 50%,#1A0A0A 100%); }
+        .container { position:relative; z-index:10; min-height:100vh; display:flex; flex-direction:column; }
+        header { padding:2rem 3rem; backdrop-filter:blur(10px); background:rgba(26,10,10,0.6); animation:slideDown 0.8s ease-out; }
+        @keyframes slideDown { from{transform:translateY(-100%);opacity:0} to{transform:translateY(0);opacity:1} }
+        .logo-container { display:flex; flex-direction:column; align-items:center; gap:0.5rem; }
+        .brand-logo { width:70px; height:70px; }
+        .brand-logo img { width:100%; height:100%; object-fit:contain; filter:drop-shadow(0 0 15px rgba(220,38,38,0.4)); }
+        .logo-text { text-align:center; }
+        .logo-text h1 { font-family:'Orbitron',sans-serif; font-size:2.2rem; font-weight:900; letter-spacing:8px; background:linear-gradient(135deg,#FFF 0%,var(--accent-red) 50%,var(--bright-red) 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+        .logo-text p { font-size:1rem; color:var(--text-secondary); letter-spacing:3px; margin-top:0.3rem; text-transform:uppercase; text-align:center; }
+        .login-section { flex:1; display:flex; align-items:center; justify-content:center; padding:3rem 1.5rem; }
+        .login-container { background:rgba(26,10,10,0.85); backdrop-filter:blur(20px); border:1px solid rgba(220,38,38,0.3); border-radius:20px; padding:1.5rem; max-width:340px; width:100%; box-shadow:0 20px 60px rgba(0,0,0,0.5); animation:fadeInUp 0.8s ease-out; }
+        @keyframes fadeInUp { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+        .login-title { font-family:'Orbitron',sans-serif; font-size:1.4rem; font-weight:900; text-align:center; letter-spacing:4px; background:linear-gradient(135deg,var(--text-primary) 0%,var(--accent-red) 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; margin-bottom:0.2rem; }
+        .login-subtitle { text-align:center; color:var(--text-secondary); font-size:0.85rem; margin-bottom:1rem; }
+        .divider { height:1px; background:linear-gradient(90deg,transparent,rgba(220,38,38,0.35),transparent); margin:0.8rem 0; }
+        .form-group { margin-bottom:0.8rem; position:relative; }
+        .form-label { display:block; color:var(--text-primary); font-size:0.85rem; font-weight:600; margin-bottom:0.3rem; letter-spacing:1px; }
+        .required { color:var(--bright-red); }
+        .form-input { width:100%; padding:0.5rem 0.7rem; background:rgba(0,0,0,0.4); border:1px solid rgba(220,38,38,0.3); border-radius:10px; color:var(--text-primary); font-size:0.95rem; font-family:'Rajdhani',sans-serif; transition:all 0.3s; }
+        .form-input:focus { outline:none; border-color:var(--accent-red); box-shadow:0 0 15px rgba(220,38,38,0.2); background:rgba(0,0,0,0.6); }
+        .form-input:disabled { opacity:0.7; cursor:default; }
+        .password-wrap { position:relative; }
+        .password-toggle { position:absolute; right:0.6rem; top:50%; transform:translateY(-50%); cursor:pointer; font-size:1rem; user-select:none; }
+        .login-btn { width:100%; padding:0.75rem; background:linear-gradient(135deg,var(--blood-red),var(--bright-red)); border:none; border-radius:12px; color:white; font-family:'Orbitron',sans-serif; font-size:0.9rem; font-weight:700; letter-spacing:3px; cursor:pointer; transition:all 0.3s; margin-top:0.5rem; }
+        .login-btn:hover { transform:translateY(-2px); box-shadow:0 8px 25px rgba(220,38,38,0.4); }
+        .error-message { background:rgba(220,38,38,0.15); border:1px solid rgba(220,38,38,0.4); border-radius:10px; padding:0.6rem 0.8rem; color:#FCA5A5; font-size:0.82rem; margin-bottom:0.8rem; display:none; }
+        .error-message.active { display:block; }
+        .success-message { background:rgba(22,163,74,0.15); border:1px solid rgba(22,163,74,0.4); border-radius:10px; padding:0.6rem 0.8rem; color:#86EFAC; font-size:0.82rem; margin-bottom:0.8rem; display:none; }
+        .success-message.active { display:block; }
+        .info-message { background:rgba(251,191,36,0.1); border:1px solid rgba(251,191,36,0.3); border-radius:10px; padding:0.6rem 0.8rem; color:#FCD34D; font-size:0.82rem; margin-bottom:0.8rem; display:none; }
+        .signup-link { text-align:center; color:var(--text-secondary); font-size:0.85rem; margin-top:1rem; }
+        .signup-link a { color:var(--accent-red); text-decoration:none; font-weight:600; }
+        footer { padding:1rem; text-align:center; color:var(--text-secondary); font-size:0.75rem; background:rgba(26,10,10,0.4); }
+    </style>
+</head>
+<body>
+<div class="tyre-background"></div>
+<div class="container">
+    <header>
+        <div class="logo-container">
+            <div class="brand-logo">
+                <img src="icons/icon-192x192.png" alt="STPL" onerror="this.style.display='none'">
+            </div>
+            <div class="logo-text">
+                <h1>STPL</h1>
+                <p>Service Tyre Private Limited</p>
+            </div>
+        </div>
+    </header>
+
+    <div class="login-section">
+        <div class="login-container">
+            <h2 class="login-title">LOGIN</h2>
+            <p class="login-subtitle" id="subtitle">Enter your credentials to continue</p>
+            <div class="divider"></div>
+
+            <div class="info-message"    id="infoMessage"></div>
+            <div class="success-message" id="successMessage"></div>
+            <div class="error-message"   id="errorMessage"></div>
+
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label class="form-label">Employee ID <span class="required">*</span></label>
+                    <input type="text" class="form-input" id="empId" placeholder="Enter your employee ID" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Role</label>
+                    <input type="text" class="form-input" id="roleDisplay" placeholder="Auto-filled from your account" disabled>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Password <span class="required">*</span></label>
+                    <div class="password-wrap">
+                        <input type="password" class="form-input" id="password" placeholder="Enter your password" required>
+                        <span class="password-toggle" onclick="togglePwd('password')">👁️</span>
+                    </div>
+                </div>
+                <div class="form-group" id="confirmGroup" style="display:none;">
+                    <label class="form-label">Confirm Password <span class="required">*</span></label>
+                    <div class="password-wrap">
+                        <input type="password" class="form-input" id="confirmPassword" placeholder="Confirm your password">
+                        <span class="password-toggle" onclick="togglePwd('confirmPassword')">👁️</span>
+                    </div>
+                </div>
+                <button type="submit" class="login-btn" id="submitBtn">LOGIN</button>
+            </form>
+
+            <div class="signup-link">
+                Don't have an account? <a href="index.html">Sign up here</a>
+            </div>
+        </div>
+    </div>
+
+    <footer><p>&copy; 2026 STPL - Service Tyre Private Limited. All Rights Reserved.</p></footer>
+</div>
+
+<script>
+// ─── Seed manager account ───
+(function() {
+    const mid = '4190123';
+    if (!localStorage.getItem('user_' + mid)) {
+        localStorage.setItem('user_' + mid, JSON.stringify({
+            empId: mid, fullName: 'STPL', email: 'pakistanipride689@gmail.com',
+            mobile: '03406786691', role: 'Manager', hostel: 'STPL',
+            password: 'adminadmin', passwordSet: true, status: 'approved'
+        }));
+    }
+})();
+
+let isFirstTime = false;
+let userData = null;
+
+// Auto-fill role on empId blur
+document.getElementById('empId').addEventListener('blur', checkEmpId);
+document.getElementById('empId').addEventListener('input', () => {
+    document.getElementById('roleDisplay').value = '';
+    document.getElementById('infoMessage').style.display = 'none';
+    userData = null;
+});
+
+// Pre-fill if came from URL param
+window.addEventListener('DOMContentLoaded', () => {
+    const p = new URLSearchParams(window.location.search).get('empId');
+    if (p) { document.getElementById('empId').value = p; checkEmpId(); }
+});
+
+function checkEmpId() {
+    const empId = document.getElementById('empId').value.trim();
+    if (!empId) return;
+    const str = localStorage.getItem('user_' + empId);
+    const errorEl = document.getElementById('errorMessage');
+
+    if (!str) {
+        errorEl.textContent = 'Employee ID not found! Please sign up first.';
+        errorEl.classList.add('active');
+        setTimeout(() => errorEl.classList.remove('active'), 4000);
+        document.getElementById('roleDisplay').value = '';
+        return;
+    }
+
+    userData = JSON.parse(str);
+    document.getElementById('roleDisplay').value = userData.role;
+
+    if (!userData.passwordSet) {
+        isFirstTime = true;
+        document.getElementById('infoMessage').textContent = '🔐 First time login: Please set your password below.';
+        document.getElementById('infoMessage').style.display = 'block';
+        document.getElementById('subtitle').textContent = 'Set your password for first login';
+        document.getElementById('submitBtn').textContent = 'SET PASSWORD & LOGIN';
+        document.getElementById('confirmGroup').style.display = 'block';
+    } else {
+        isFirstTime = false;
+        document.getElementById('infoMessage').style.display = 'none';
+        document.getElementById('subtitle').textContent = 'Enter your credentials to continue';
+        document.getElementById('submitBtn').textContent = 'LOGIN';
+        document.getElementById('confirmGroup').style.display = 'none';
+    }
+}
+
+function handleLogin(event) {
+    event.preventDefault();
+    const empId    = document.getElementById('empId').value.trim();
+    const password = document.getElementById('password').value;
+    const confirm  = document.getElementById('confirmPassword').value;
+    const errEl    = document.getElementById('errorMessage');
+    const succEl   = document.getElementById('successMessage');
+
+    errEl.classList.remove('active');
+    succEl.classList.remove('active');
+
+    if (!userData) {
+        errEl.textContent = 'Please enter a valid Employee ID first.';
+        errEl.classList.add('active');
+        return;
+    }
+    if (password.length < 6) {
+        errEl.textContent = 'Password must be at least 6 characters.';
+        errEl.classList.add('active');
+        setTimeout(() => errEl.classList.remove('active'), 3000);
+        return;
+    }
+
+    if (isFirstTime) {
+        if (password !== confirm) {
+            errEl.textContent = 'Passwords do not match!';
+            errEl.classList.add('active');
+            setTimeout(() => errEl.classList.remove('active'), 3000);
+            return;
+        }
+        userData.password = password;
+        userData.passwordSet = true;
+        localStorage.setItem('user_' + empId, JSON.stringify(userData));
+        succEl.textContent = '✓ Password set! Logging you in...';
+        succEl.classList.add('active');
+        setTimeout(() => { sessionStorage.setItem('currentUser', JSON.stringify(userData)); window.location.href = 'dashboard.html'; }, 1500);
+    } else {
+        if (userData.password !== password) {
+            errEl.textContent = 'Incorrect password! Please try again.';
+            errEl.classList.add('active');
+            setTimeout(() => errEl.classList.remove('active'), 3000);
+            return;
+        }
+        succEl.textContent = '✓ Login successful! Welcome, ' + userData.fullName + '!';
+        succEl.classList.add('active');
+        setTimeout(() => { sessionStorage.setItem('currentUser', JSON.stringify(userData)); window.location.href = 'dashboard.html'; }, 1000);
+    }
+}
+
+function togglePwd(id) {
+    const f = document.getElementById(id);
+    f.type = f.type === 'password' ? 'text' : 'password';
+}
+</script>
+</body>
+</html>
